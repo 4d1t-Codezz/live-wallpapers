@@ -1,0 +1,9 @@
+{
+  "symbol": "cloud.rain",
+  "images": [
+    "city.jpg"
+  ],
+  "framesPerSecond": 30,
+  "renderWidth": 1920,
+  "bufferWidth": 640
+}

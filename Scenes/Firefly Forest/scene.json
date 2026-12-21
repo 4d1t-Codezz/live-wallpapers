@@ -1,0 +1,9 @@
+{
+  "symbol": "tree",
+  "images": [
+    "forest.jpg"
+  ],
+  "framesPerSecond": 30,
+  "renderWidth": 1920,
+  "bufferWidth": 64
+}

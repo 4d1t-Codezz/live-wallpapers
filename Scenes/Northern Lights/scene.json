@@ -1,0 +1,7 @@
+{
+  "symbol": "sparkles",
+  "images": ["lake.jpg", "sky-mask.png"],
+  "framesPerSecond": 30,
+  "renderWidth": 1920,
+  "bufferWidth": 480
+}

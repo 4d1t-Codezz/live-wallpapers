@@ -1,0 +1,9 @@
+{
+  "symbol": "beach.umbrella",
+  "images": [
+    "sand.jpg"
+  ],
+  "framesPerSecond": 30,
+  "renderWidth": 1600,
+  "bufferWidth": 960
+}

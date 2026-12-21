@@ -1,0 +1,13 @@
+.DS_Store
+build/
+/wallpaper
+
+# Personal videos, not part of the project.
+/wallpapers/
+
+# Earlier drafts. Koi Pond v5 is the one the app uses.
+/Koi Pond/
+/Koi Pond v2/
+/Koi Pond v3/
+/Koi Pond v4/
+/Backup before new scenes/

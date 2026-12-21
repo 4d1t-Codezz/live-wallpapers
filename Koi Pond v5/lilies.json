@@ -1,0 +1,105 @@
+[
+  {
+    "x": 0.153,
+    "y": 0.713,
+    "diameter": 0.276,
+    "angle": -0.39,
+    "tile": 0
+  },
+  {
+    "x": 0.837,
+    "y": 0.206,
+    "diameter": 0.243,
+    "angle": 1.13,
+    "tile": 1
+  },
+  {
+    "x": 0.909,
+    "y": 0.461,
+    "diameter": 0.157,
+    "angle": -0.73,
+    "tile": 2
+  },
+  {
+    "x": 0.241,
+    "y": 0.655,
+    "diameter": 0.051,
+    "angle": 0.67,
+    "tile": 3
+  },
+  {
+    "x": 0.091,
+    "y": 0.808,
+    "diameter": 0.069,
+    "angle": 1.78,
+    "tile": 5
+  },
+  {
+    "x": 0.202,
+    "y": 0.812,
+    "diameter": 0.063,
+    "angle": -0.9,
+    "tile": 4
+  },
+  {
+    "x": 0.202,
+    "y": 0.812,
+    "diameter": 0.063,
+    "angle": 1.42,
+    "tile": 4
+  },
+  {
+    "x": 0.091,
+    "y": 0.808,
+    "diameter": 0.069,
+    "angle": -0.92,
+    "tile": 5
+  },
+  {
+    "x": 0.241,
+    "y": 0.655,
+    "diameter": 0.051,
+    "angle": 0.35,
+    "tile": 3
+  },
+  {
+    "x": 0.469,
+    "y": 0.714,
+    "diameter": 0.088,
+    "angle": -0.49,
+    "tile": 6,
+    "elevation": 0.026,
+    "rootX": 0.593,
+    "rootY": 0.606,
+    "waterX": 0.485,
+    "waterY": 0.757,
+    "waterContact": true,
+    "immersion": 0.41
+  },
+  {
+    "x": 0.503,
+    "y": 0.726,
+    "diameter": 0.069,
+    "angle": 1.44,
+    "tile": 7,
+    "elevation": 0.017,
+    "rootX": 0.538,
+    "rootY": 0.609,
+    "waterX": 0.485,
+    "waterY": 0.757,
+    "immersion": 0.72
+  },
+  {
+    "x": 0.478,
+    "y": 0.748,
+    "diameter": 0.048,
+    "angle": -1.39,
+    "tile": 8,
+    "elevation": 0.01,
+    "rootX": 0.579,
+    "rootY": 0.622,
+    "waterX": 0.485,
+    "waterY": 0.757,
+    "immersion": 0.93
+  }
+]

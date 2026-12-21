@@ -1,0 +1,7 @@
+{
+  "symbol": "wind",
+  "images": [],
+  "framesPerSecond": 60,
+  "renderWidth": 1600,
+  "bufferWidth": 240
+}
