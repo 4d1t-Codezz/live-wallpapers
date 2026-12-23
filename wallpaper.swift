@@ -706,6 +706,7 @@ let projectURL: URL = {
 
 let assetsURL = projectURL.appendingPathComponent("Koi Pond v5")
 let koiSelection = "live-koi-pond"
+let offSelection = "off"
 let sceneLibrary = LiveSceneLibrary(folder: projectURL.appendingPathComponent("Scenes", isDirectory: true))
 
 final class WallpaperController {
@@ -722,7 +723,16 @@ final class WallpaperController {
     private var liveScene: LiveScene?
     private var reportedSceneError = false
 
+    /// While off there are no windows, so the wallpaper from System Settings shows through and nothing is drawn.
+    var isOff: Bool { UserDefaults.standard.string(forKey: selectionKey) == offSelection }
+
+    func turnOff() {
+        UserDefaults.standard.set(offSelection, forKey: selectionKey)
+        rebuild()
+    }
+
     func selectedScene() -> URL? {
+        guard !isOff else { return nil }
         let scenes = sceneLibrary.available()
         let saved = UserDefaults.standard.string(forKey: selectionKey)
         if let match = scenes.first(where: { scenePrefix + $0.lastPathComponent == saved }) { return match }
@@ -768,6 +778,7 @@ final class WallpaperController {
 
     // Falls back to the first video so a renamed or deleted selection never leaves a blank desktop.
     func selectedVideo() -> URL? {
+        guard !isOff else { return nil }
         let videos = availableVideos()
         let saved = UserDefaults.standard.string(forKey: selectionKey)
         return videos.first { $0.lastPathComponent == saved } ?? videos.first
@@ -779,7 +790,12 @@ final class WallpaperController {
     }
 
     func rebuild() {
-        windows.forEach { $0.orderOut(nil) }
+        for window in windows {
+            // A hidden Metal view keeps drawing and stays in memory until it is paused and its window closed.
+            (window.contentView as? MTKView)?.isPaused = true
+            window.contentView = nil
+            window.close()
+        }
         players.forEach { $0.pause() }
         windows = []; players = []; loopers = []
         if wantsKoi && koiScene == nil {
@@ -876,6 +892,13 @@ final class WallpaperMenu: NSObject, NSMenuDelegate {
     // Built on every open so videos dropped into the folder appear without a restart.
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
+        let off = NSMenuItem(title: "Off (Use Mac Wallpaper)", action: #selector(turnOff), keyEquivalent: "")
+        off.image = NSImage(systemSymbolName: "moon.zzz", accessibilityDescription: nil)
+        off.target = self
+        off.state = controller.isOff ? .on : .off
+        menu.addItem(off)
+        menu.addItem(.separator())
+        let countBeforeLiveScenes = menu.items.count
         if controller.hasKoi {
             let koi = NSMenuItem(title: "Koi Pond", action: #selector(pickKoi), keyEquivalent: "")
             koi.image = NSImage(systemSymbolName: "fish", accessibilityDescription: nil)
@@ -894,7 +917,7 @@ final class WallpaperMenu: NSObject, NSMenuDelegate {
             item.state = folder == selectedScene ? .on : .off
             menu.addItem(item)
         }
-        if !menu.items.isEmpty { menu.addItem(.separator()) }
+        if menu.items.count > countBeforeLiveScenes { menu.addItem(.separator()) }
         let current = controller.wantsKoi || selectedScene != nil ? nil : controller.selectedVideo()
         for video in controller.availableVideos() {
             let item = NSMenuItem(title: video.deletingPathExtension().lastPathComponent,
@@ -910,6 +933,8 @@ final class WallpaperMenu: NSObject, NSMenuDelegate {
         menu.addItem(open)
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: ""))
     }
+
+    @objc private func turnOff() { controller.turnOff() }
 
     @objc private func pickKoi() { controller.selectKoi() }
 

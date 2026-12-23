@@ -20,6 +20,8 @@ There is also a Koi Pond.
 
 Needs macOS 13 or later. To start it with your Mac, add it in **System Settings > General > Login Items**.
 
+To save memory and battery, choose **Off (Use Mac Wallpaper)** in the menu. Your normal wallpaper shows until you pick another one.
+
 To use your own videos, choose **Open Wallpapers Folder** in the menu and put them there.
 
 ## Build it yourself
